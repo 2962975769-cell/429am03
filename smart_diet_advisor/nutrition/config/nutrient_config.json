@@ -1,0 +1,265 @@
+{
+  "version": "1.0",
+  "description": "营养素配置（支持插件式扩展）",
+  "updated_at": "2026-04-29",
+  
+  "core_nutrients": {
+    "能量": {
+      "name_cn": "能量",
+      "name_en": "Energy",
+      "unit": "kcal",
+      "category": "macronutrient",
+      "display_priority": 1,
+      "radar_include": true,
+      "processor_module": "energy_processor"
+    },
+    "蛋白质": {
+      "name_cn": "蛋白质",
+      "name_en": "Protein",
+      "unit": "g",
+      "category": "macronutrient",
+      "display_priority": 2,
+      "radar_include": true,
+      "energy_coefficient": 4.0,
+      "processor_module": "protein_processor"
+    },
+    "脂肪": {
+      "name_cn": "脂肪",
+      "name_en": "Fat",
+      "unit": "g",
+      "category": "macronutrient",
+      "display_priority": 3,
+      "radar_include": true,
+      "energy_coefficient": 9.0,
+      "processor_module": "fat_processor"
+    },
+    "碳水化合物": {
+      "name_cn": "碳水化合物",
+      "name_en": "Carbohydrates",
+      "unit": "g",
+      "category": "macronutrient",
+      "display_priority": 4,
+      "radar_include": true,
+      "energy_coefficient": 4.0,
+      "processor_module": "carb_processor"
+    },
+    "膳食纤维": {
+      "name_cn": "膳食纤维",
+      "name_en": "Dietary Fiber",
+      "unit": "g",
+      "category": "macronutrient",
+      "display_priority": 5,
+      "radar_include": true,
+      "energy_coefficient": 2.0,
+      "processor_module": "fiber_processor"
+    },
+    "钙": {
+      "name_cn": "钙",
+      "name_en": "Calcium",
+      "unit": "mg",
+      "category": "mineral",
+      "display_priority": 10,
+      "radar_include": true,
+      "processor_module": "mineral_processor"
+    },
+    "铁": {
+      "name_cn": "铁",
+      "name_en": "Iron",
+      "unit": "mg",
+      "category": "mineral",
+      "display_priority": 11,
+      "radar_include": true,
+      "processor_module": "mineral_processor"
+    },
+    "锌": {
+      "name_cn": "锌",
+      "name_en": "Zinc",
+      "unit": "mg",
+      "category": "mineral",
+      "display_priority": 12,
+      "radar_include": false,
+      "processor_module": "mineral_processor"
+    },
+    "钾": {
+      "name_cn": "钾",
+      "name_en": "Potassium",
+      "unit": "mg",
+      "category": "mineral",
+      "display_priority": 13,
+      "radar_include": false,
+      "processor_module": "mineral_processor"
+    },
+    "镁": {
+      "name_cn": "镁",
+      "name_en": "Magnesium",
+      "unit": "mg",
+      "category": "mineral",
+      "display_priority": 14,
+      "radar_include": false,
+      "processor_module": "mineral_processor"
+    },
+    "磷": {
+      "name_cn": "磷",
+      "name_en": "Phosphorus",
+      "unit": "mg",
+      "category": "mineral",
+      "display_priority": 15,
+      "radar_include": false,
+      "processor_module": "mineral_processor"
+    },
+    "钠": {
+      "name_cn": "钠",
+      "name_en": "Sodium",
+      "unit": "mg",
+      "category": "mineral",
+      "display_priority": 16,
+      "radar_include": false,
+      "processor_module": "sodium_processor"
+    },
+    "维生素A": {
+      "name_cn": "维生素A",
+      "name_en": "Vitamin A",
+      "unit": "μg",
+      "category": "vitamin",
+      "display_priority": 20,
+      "radar_include": true,
+      "processor_module": "vitamin_processor"
+    },
+    "维生素C": {
+      "name_cn": "维生素C",
+      "name_en": "Vitamin C",
+      "unit": "mg",
+      "category": "vitamin",
+      "display_priority": 21,
+      "radar_include": true,
+      "processor_module": "vitamin_processor"
+    },
+    "维生素D": {
+      "name_cn": "维生素D",
+      "name_en": "Vitamin D",
+      "unit": "μg",
+      "category": "vitamin",
+      "display_priority": 22,
+      "radar_include": false,
+      "processor_module": "vitamin_processor"
+    },
+    "维生素E": {
+      "name_cn": "维生素E",
+      "name_en": "Vitamin E",
+      "unit": "mg",
+      "category": "vitamin",
+      "display_priority": 23,
+      "radar_include": false,
+      "processor_module": "vitamin_processor"
+    },
+    "维生素B1": {
+      "name_cn": "维生素B1",
+      "name_en": "Vitamin B1",
+      "unit": "mg",
+      "category": "vitamin",
+      "display_priority": 24,
+      "radar_include": false,
+      "processor_module": "vitamin_processor"
+    },
+    "维生素B2": {
+      "name_cn": "维生素B2",
+      "name_en": "Vitamin B2",
+      "unit": "mg",
+      "category": "vitamin",
+      "display_priority": 25,
+      "radar_include": false,
+      "processor_module": "vitamin_processor"
+    },
+    "叶酸": {
+      "name_cn": "叶酸",
+      "name_en": "Folate",
+      "unit": "μg",
+      "category": "vitamin",
+      "display_priority": 26,
+      "radar_include": false,
+      "processor_module": "vitamin_processor"
+    },
+    "胆固醇": {
+      "name_cn": "胆固醇",
+      "name_en": "Cholesterol",
+      "unit": "mg",
+      "category": "other",
+      "display_priority": 30,
+      "radar_include": false,
+      "processor_module": "cholesterol_processor"
+    },
+    "添加糖": {
+      "name_cn": "添加糖",
+      "name_en": "Added Sugar",
+      "unit": "g",
+      "category": "other",
+      "display_priority": 31,
+      "radar_include": false,
+      "processor_module": "sugar_processor"
+    }
+  },
+  
+  "nutrient_categories": {
+    "macronutrient": {
+      "name": "宏量营养素",
+      "weight": 0.45,
+      "nutrients": ["能量", "蛋白质", "脂肪", "碳水化合物", "膳食纤维"]
+    },
+    "mineral": {
+      "name": "矿物质",
+      "weight": 0.20,
+      "nutrients": ["钙", "铁", "锌", "钾", "镁", "磷", "钠"]
+    },
+    "vitamin": {
+      "name": "维生素",
+      "weight": 0.20,
+      "nutrients": ["维生素A", "维生素C", "维生素D", "维生素E", "维生素B1", "维生素B2", "叶酸"]
+    },
+    "other": {
+      "name": "其他营养素",
+      "weight": 0.0,
+      "nutrients": ["胆固醇", "添加糖"]
+    }
+  },
+  
+  "default_radar_nutrients": [
+    "能量", "蛋白质", "脂肪", "碳水化合物", "膳食纤维",
+    "钙", "铁", "维生素A", "维生素C"
+  ],
+  
+  "processor_registry": {
+    "default": "default_nutrient_processor",
+    "energy_processor": "energy_nutrient_processor",
+    "sodium_processor": "sodium_nutrient_processor",
+    "cholesterol_processor": "cholesterol_nutrient_processor"
+  },
+  
+  "validation_rules": {
+    "营养数据": {
+      "允许的数值范围": {
+        "能量": [0, 10000],
+        "蛋白质": [0, 500],
+        "脂肪": [0, 300],
+        "碳水化合物": [0, 800],
+        "膳食纤维": [0, 200],
+        "钙": [0, 10000],
+        "铁": [0, 500],
+        "锌": [0, 500],
+        "钾": [0, 20000],
+        "镁": [0, 5000],
+        "磷": [0, 10000],
+        "钠": [0, 20000],
+        "维生素A": [0, 50000],
+        "维生素C": [0, 5000],
+        "维生素D": [0, 1000],
+        "维生素E": [0, 2000],
+        "维生素B1": [0, 500],
+        "维生素B2": [0, 500],
+        "叶酸": [0, 5000],
+        "胆固醇": [0, 5000],
+        "添加糖": [0, 500]
+      },
+      "默认值": 0.0
+    }
+  }
+}
