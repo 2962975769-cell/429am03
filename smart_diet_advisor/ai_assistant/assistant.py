@@ -159,7 +159,8 @@ class AIAssistant:
             system_prompt = self._build_system_prompt(user_context)
             
             messages = [
-                [{"role": "system", "content": system_prompt}]
+                {"role": "system", "content": system_prompt}
+            ]
             
             for msg in conversation.get_recent_messages(10):
                 if msg.role == MessageRole.USER:

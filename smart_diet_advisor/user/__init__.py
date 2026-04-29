@@ -1,4 +1,4 @@
-from .models import User, UserProfile, HealthGoal, DietaryRecord
+from .models import User, UserProfile, HealthGoal
 from .manager import UserManager
 
-__all__ = ["User", "UserProfile", "HealthGoal", "DietaryRecord", "UserManager"]
+__all__ = ["User", "UserProfile", "HealthGoal", "UserManager"]

@@ -1,0 +1,205 @@
+{
+  "version": "1.0",
+  "description": "建议生成策略配置",
+  "updated_at": "2026-04-29",
+  
+  "status_message_templates": {
+    "超标": {
+      "warning": "{nutrient_name}摄入超标: {intake:.1f}{unit} (建议≤{limit}{unit})",
+      "suggestion": "建议减少{nutrient_name}的摄入，避免食用高{nutrient_name}食物"
+    },
+    "严重不足": {
+      "warning": "{nutrient_name}严重不足: {intake:.1f}{unit} (建议≥{limit}{unit})",
+      "suggestion": "建议增加{nutrient_name}摄入，多食用富含{nutrient_name}的食物"
+    },
+    "可能不足": {
+      "warning": "",
+      "suggestion": "{nutrient_name}摄入可能不足，建议适当补充"
+    },
+    "偏低": {
+      "warning": "",
+      "suggestion": "{nutrient_name}摄入偏低，建议适当增加"
+    },
+    "偏高": {
+      "warning": "{nutrient_name}摄入偏高",
+      "suggestion": "建议适当控制{nutrient_name}的摄入"
+    }
+  },
+  
+  "health_goal_specific_rules": {
+    "控糖": {
+      "name": "控糖",
+      "description": "血糖控制目标的特殊规则",
+      "rules": [
+        {
+          "id": "carb_ratio_check",
+          "condition": {
+            "type": "assessment_ratio",
+            "nutrient": "碳水化合物",
+            "operator": ">",
+            "threshold": 0.8
+          },
+          "warning": "碳水化合物摄入过高，不利于血糖控制",
+          "suggestion": "建议减少精制碳水化合物，增加膳食纤维摄入"
+        },
+        {
+          "id": "carb_percent_check",
+          "condition": {
+            "type": "energy_percent",
+            "nutrient": "carbohydrates",
+            "operator": ">",
+            "threshold": 55.0
+          },
+          "warning": "碳水化合物供能比偏高: {value:.1f}% (建议<55%)",
+          "suggestion": "建议用优质蛋白质和健康脂肪替代部分碳水化合物"
+        },
+        {
+          "id": "sugar_check",
+          "condition": {
+            "type": "assessment_ratio",
+            "nutrient": "添加糖",
+            "operator": ">",
+            "threshold": 0.5
+          },
+          "warning": "添加糖摄入偏高",
+          "suggestion": "建议避免甜食、甜饮料等添加糖食物"
+        }
+      ]
+    },
+    
+    "减重": {
+      "name": "减重",
+      "description": "体重控制目标的特殊规则",
+      "rules": [
+        {
+          "id": "energy_check",
+          "condition": {
+            "type": "ratio",
+            "field": "energy_ratio",
+            "operator": ">",
+            "threshold": 1.0
+          },
+          "warning": "能量摄入超标: {value:.0f}kcal",
+          "suggestion": "建议控制能量摄入，每餐减少10-15%的食量"
+        },
+        {
+          "id": "fat_percent_check",
+          "condition": {
+            "type": "energy_percent",
+            "nutrient": "fat",
+            "operator": ">",
+            "threshold": 30.0
+          },
+          "warning": "脂肪供能比偏高: {value:.1f}% (建议<30%)",
+          "suggestion": "建议减少高脂肪食物，选择低脂蛋白质来源"
+        }
+      ]
+    },
+    
+    "增肌": {
+      "name": "增肌",
+      "description": "肌肉增长目标的特殊规则",
+      "rules": [
+        {
+          "id": "protein_check",
+          "condition": {
+            "type": "assessment_ratio",
+            "nutrient": "蛋白质",
+            "operator": "<",
+            "threshold": 0.8
+          },
+          "warning": "蛋白质摄入不足，不利于肌肉增长",
+          "suggestion": "建议增加蛋白质摄入，每餐20-30g优质蛋白质"
+        },
+        {
+          "id": "protein_percent_check",
+          "condition": {
+            "type": "energy_percent",
+            "nutrient": "protein",
+            "operator": "<",
+            "threshold": 20.0
+          },
+          "warning": "蛋白质供能比偏低",
+          "suggestion": "建议增加优质蛋白质摄入，如鸡胸肉、鱼、蛋、豆制品"
+        }
+      ]
+    },
+    
+    "保持健康": {
+      "name": "保持健康",
+      "description": "保持健康目标的特殊规则",
+      "rules": []
+    }
+  },
+  
+  "general_suggestion_rules": [
+    {
+      "id": "fat_high",
+      "condition": {
+        "type": "energy_percent",
+        "nutrient": "fat",
+        "operator": ">",
+        "threshold": 30.0
+      },
+      "warning": "脂肪供能比过高: {value:.1f}%",
+      "suggestion": ""
+    },
+    {
+      "id": "fat_low",
+      "condition": {
+        "type": "energy_percent",
+        "nutrient": "fat",
+        "operator": "<",
+        "threshold": 20.0
+      },
+      "warning": "脂肪供能比过低: {value:.1f}%",
+      "suggestion": "建议适量增加健康脂肪摄入，如橄榄油、坚果等"
+    },
+    {
+      "id": "fiber_low",
+      "condition": {
+        "type": "assessment_ratio",
+        "nutrient": "膳食纤维",
+        "operator": "<",
+        "threshold": 0.7
+      },
+      "warning": "膳食纤维摄入不足: {intake:.1f}g (建议≥{recommended}g)",
+      "suggestion": "建议增加蔬菜、水果、全谷物摄入"
+    },
+    {
+      "id": "sodium_high",
+      "condition": {
+        "type": "assessment_ratio",
+        "nutrient": "钠",
+        "operator": ">",
+        "threshold": 1.0
+      },
+      "warning": "钠摄入过高: {intake:.0f}mg (建议≤2000mg)",
+      "suggestion": "建议减少食盐摄入，避免加工食品和高钠调味品"
+    }
+  ],
+  
+  "food_suggestions": {
+    "蛋白质": {
+      "high_foods": ["鸡胸肉", "鱼类", "鸡蛋", "牛奶", "豆制品", "瘦牛肉"],
+      "tips": "选择优质蛋白质来源"
+    },
+    "钙": {
+      "high_foods": ["牛奶", "酸奶", "奶酪", "豆腐", "绿叶蔬菜", "虾皮"],
+      "tips": "同时补充维生素D促进钙吸收"
+    },
+    "铁": {
+      "high_foods": ["红肉", "动物肝脏", "血液制品", "菠菜", "豆类"],
+      "tips": "搭配维生素C丰富的食物促进铁吸收"
+    },
+    "膳食纤维": {
+      "high_foods": ["全谷物", "蔬菜", "水果", "豆类", "坚果"],
+      "tips": "每天至少500克蔬菜"
+    },
+    "钠": {
+      "low_foods": ["新鲜食材", "自制食物", "水果"],
+      "high_foods": ["腌制食品", "加工肉类", "酱菜", "方便面"],
+      "tips": "用控盐勺，每天不超过5克"
+    }
+  }
+}

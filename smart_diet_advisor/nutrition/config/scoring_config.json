@@ -1,0 +1,158 @@
+{
+  "version": "1.0",
+  "description": "营养评分策略配置",
+  "updated_at": "2026-04-29",
+  
+  "nutrient_categories": {
+    "macronutrients": {
+      "weight": 0.45,
+      "description": "宏量营养素",
+      "nutrients": ["能量", "蛋白质", "脂肪", "碳水化合物", "膳食纤维"]
+    },
+    "minerals": {
+      "weight": 0.20,
+      "description": "矿物质",
+      "nutrients": ["钙", "铁", "锌", "钾", "镁", "磷"]
+    },
+    "vitamins": {
+      "weight": 0.20,
+      "description": "维生素",
+      "nutrients": ["维生素A", "维生素C", "维生素D", "维生素E", "维生素B1", "维生素B2", "叶酸"]
+    },
+    "macro_balance": {
+      "weight": 0.15,
+      "description": "宏量营养素平衡",
+      "health_goal_weights": {
+        "default": 0.15,
+        "控糖": 0.25,
+        "减重": 0.20,
+        "增肌": 0.20
+      }
+    }
+  },
+  
+  "status_scoring_rules": {
+    "充足": {
+      "score": 1.0,
+      "description": "摄入充足"
+    },
+    "偏低": {
+      "score": 0.7,
+      "conditions": {
+        "ratio_threshold": 0.7,
+        "alternate_score": 0.5
+      },
+      "description": "摄入偏低"
+    },
+    "可能不足": {
+      "score": 0.4,
+      "description": "摄入可能不足"
+    },
+    "严重不足": {
+      "score": 0.2,
+      "description": "摄入严重不足"
+    },
+    "偏高": {
+      "score": 0.7,
+      "description": "摄入偏高"
+    },
+    "超标": {
+      "score": 0.3,
+      "description": "摄入超标"
+    },
+    "default": {
+      "score": 0.5,
+      "description": "默认分数"
+    }
+  },
+  
+  "macro_targets": {
+    "default": {
+      "protein_target": 15,
+      "fat_target": 25,
+      "carb_target": 55,
+      "description": "默认目标供能比（%）"
+    },
+    "health_goals": {
+      "减重": {
+        "protein_target": 20,
+        "fat_target": 25,
+        "carb_target": 50,
+        "description": "减重目标供能比"
+      },
+      "增肌": {
+        "protein_target": 25,
+        "fat_target": 25,
+        "carb_target": 50,
+        "description": "增肌目标供能比"
+      },
+      "控糖": {
+        "protein_target": 20,
+        "fat_target": 25,
+        "carb_target": 45,
+        "description": "控糖目标供能比"
+      },
+      "保持健康": {
+        "protein_target": 15,
+        "fat_target": 25,
+        "carb_target": 55,
+        "description": "保持健康目标供能比"
+      }
+    },
+    
+    "tolerance_rules": {
+      "protein": {
+        "tolerance": 3,
+        "multiplier_1": 2,
+        "multiplier_2": 3,
+        "score_1": 1.0,
+        "score_2": 0.7,
+        "score_3": 0.5,
+        "score_4": 0.3
+      },
+      "fat": {
+        "tolerance": 5,
+        "multiplier_1": 2,
+        "multiplier_2": 3,
+        "score_1": 1.0,
+        "score_2": 0.7,
+        "score_3": 0.5,
+        "score_4": 0.3
+      },
+      "carb": {
+        "tolerance": 5,
+        "multiplier_1": 2,
+        "multiplier_2": 3,
+        "score_1": 1.0,
+        "score_2": 0.7,
+        "score_3": 0.5,
+        "score_4": 0.3
+      }
+    }
+  },
+  
+  "grade_thresholds": {
+    "优秀": {
+      "min_score": 85,
+      "max_score": 100,
+      "color": "#4CAF50"
+    },
+    "良好": {
+      "min_score": 70,
+      "max_score": 85,
+      "color": "#2196F3"
+    },
+    "及格": {
+      "min_score": 60,
+      "max_score": 70,
+      "color": "#FFC107"
+    },
+    "需要改善": {
+      "min_score": 0,
+      "max_score": 60,
+      "color": "#F44336"
+    }
+  },
+  
+  "default_score": 50.0
+}
